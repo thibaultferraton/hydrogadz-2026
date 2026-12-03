@@ -42,6 +42,27 @@
       </div>
     </article>`;
 
+  // Journal d'un chantier (page projets) : les étapes dans l'ordre, sans date, avec leur statut.
+  const journal = (c) => {
+    if (!c.journal?.length) return "";
+    const libelle = { fait: "Fait", "en-cours": "En cours", "a-venir": "À venir" };
+    return `
+      <div class="journal">
+        <p class="journal__titre">Journal de bord</p>
+        <ol class="journal__liste">
+          ${c.journal
+            .map(
+              (e) => `
+            <li class="journal__etape journal__etape--${esc(e.statut)}">
+              <span class="journal__statut">${esc(libelle[e.statut] ?? "")}</span>
+              <span class="journal__texte">${esc(e.texte)}</span>
+            </li>`
+            )
+            .join("")}
+        </ol>
+      </div>`;
+  };
+
   const RENDUS = {
     // Bande de chiffres sous la photo d'accueil
     "chiffres-cles": () =>
@@ -265,6 +286,7 @@
               <p class="chantier__accroche">${esc(c.accroche)}</p>
               <p class="texte-doux">${esc(c.texte)}</p>
               ${equipe}
+              ${journal(c)}
             </div>
             ${c.photo ? photo(c.photo, c.titre, "photo chantier__photo") : ""}
           </article>`;

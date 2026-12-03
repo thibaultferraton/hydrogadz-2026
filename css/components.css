@@ -1291,6 +1291,96 @@
   aspect-ratio: 4 / 3;
 }
 
+/* ---------- Journal de bord d'un chantier (projets) ---------- */
+/* Une ligne verticale, un point par étape : turquoise = fait,
+   sable = en cours (comme la frise de l'accueil), gris = à venir. */
+
+.journal {
+  margin-top: var(--esp-4);
+  padding: var(--esp-4);
+  border-radius: var(--rayon);
+  background: var(--fond-doux);
+}
+
+.journal__titre {
+  margin-bottom: var(--esp-3);
+  font-size: var(--taille-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--petrole);
+}
+
+
+.journal__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journal__etape {
+  position: relative;
+  display: grid;
+  gap: 0.1rem;
+  padding: 0 0 var(--esp-3) var(--esp-4);
+  border-left: 2px solid var(--bordure);
+  margin-left: 5px;
+}
+
+.journal__etape:last-child {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+
+.journal__etape::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fond);
+  border: 2px solid var(--bordure);
+}
+
+.journal__etape--fait {
+  border-left-color: var(--accent);
+}
+
+.journal__etape--fait::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.journal__etape--en-cours::before {
+  background: var(--sable);
+  border-color: var(--sable);
+  box-shadow: 0 0 0 4px rgba(194, 171, 125, 0.28);
+}
+
+.journal__statut {
+  font-size: var(--taille-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+
+.journal__etape--en-cours .journal__statut {
+  color: var(--petrole);
+}
+
+.journal__texte {
+  font-size: var(--taille-s);
+  line-height: 1.5;
+  color: var(--texte);
+}
+
+.journal__etape--a-venir .journal__texte {
+  color: var(--texte-doux);
+}
+
 /* ---------- Feuille de route (accueil) ---------- */
 
 .roadmap {
